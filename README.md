@@ -1,3 +1,16 @@
+> **Play it with Asciiverse.** With [av](https://asciiverse.sh), the Asciiverse
+> client:
+>
+> ```
+> av install termcraft
+> av play termcraft
+> ```
+>
+> Or download the archive for your system from this repository's Releases,
+> unpack it and run `./termcraft` (`termcraft.exe` on Windows).
+>
+> The original README follows.
+
 <div align="center">
   <h1>termcraft</h1>
   <p><strong>Survive, build and explore a block world in your terminal. Bring friends over SSH.</strong></p>

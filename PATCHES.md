@@ -41,3 +41,9 @@ Linux: all 904 tests pass; static musl build played at 100x30 (classic
 survival and Lantern Run); the inventory and crafting screen fit at 80x24
 and 70x22; saves land in `$XDG_DATA_HOME/termcraft/saves`. Windows and
 macOS: not built here.
+
+## Ours
+
+- **How to play it, at the top of README.md.** A short note on installing and
+  starting it with av, or from a release archive; the original text follows
+  unchanged.
