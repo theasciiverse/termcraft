@@ -1,0 +1,43 @@
+# Changes from upstream
+
+This is the Asciiverse packaging of [Termcraft](https://github.com/pagel-s/termcraft)
+by Sebastian Pagel: a 2D block-world survival game in the terminal (Rust
+and crossterm), solo or co-op with up to eight players. Upstream is the
+`upstream` remote; the `asciiverse` branch carries the changes below.
+
+Built from upstream `main` at `14eaef8` (2026-10-26). The only commit after
+the v0.2.0 tag changes upstream's WinGet workflow, so the game is 0.2.0
+exactly.
+
+## Licence
+
+AGPL-3.0-only, as `Cargo.toml` and `LICENSE` state. `LICENSE` goes in
+every archive.
+
+## Code
+
+None. The game is built as upstream ships it.
+
+## Packaging
+
+- Upstream's workflows are removed: CI, docs, native archives, package
+  feeds, crates.io, release and WinGet. They publish to crates.io, APT,
+  Homebrew, WinGet and GitHub Pages under upstream's name and must not run
+  from this fork.
+- `.github/workflows/release.yml`: av archives `termcraft-<target>` for
+  Linux (static, built in Alpine, x86-64 and ARM64), macOS (x86-64 and
+  ARM64) and Windows (x86-64, C runtime linked statically as upstream
+  does), each with `termcraft`, `LICENSE`, `README.md`,
+  `RELEASE_NOTES.md`, this file and the player guides upstream's own
+  archives carry (`docs/`, `hosting/`), plus SHA256SUMS. Runs on our tags
+  only (`*-av.*`). `asciiverse/package.sh` packs an archive.
+- `asciiverse/termcraft.cast` is the 100x30 catalog preview: the start of
+  Lantern Run on Easy, played by `asciiverse/record-preview.py`, which
+  watches the screen and fights the guards with the sword.
+
+## Checked
+
+Linux: all 904 tests pass; static musl build played at 100x30 (classic
+survival and Lantern Run); the inventory and crafting screen fit at 80x24
+and 70x22; saves land in `$XDG_DATA_HOME/termcraft/saves`. Windows and
+macOS: not built here.
