@@ -55,3 +55,7 @@ macOS: not built here.
 - **How to play it, at the top of README.md.** A short note on installing and
   starting it with av, or from a release archive; the original text follows
   unchanged.
+
+- macOS archives in v0.2.0-av.3 are carried over unchanged from v0.2.0-av.2 (Mac
+  runners oversubscribed; no Mac-side change). The workflow's macos-carry
+  job downloads them; the real macos job is kept, switched off.
