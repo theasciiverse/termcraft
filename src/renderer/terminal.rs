@@ -29,8 +29,7 @@ use crossterm::{
     cursor::{Hide, MoveTo, Show},
     event::{
         DisableBracketedPaste, DisableFocusChange, DisableMouseCapture, EnableBracketedPaste,
-        EnableFocusChange, EnableMouseCapture, KeyboardEnhancementFlags,
-        PopKeyboardEnhancementFlags, PushKeyboardEnhancementFlags,
+        EnableFocusChange, EnableMouseCapture,
     },
     execute, queue,
     style::{Color, Print, ResetColor, SetBackgroundColor, SetForegroundColor},
@@ -157,23 +156,30 @@ impl Renderer {
             EnterAlternateScreen,
             EnableMouseCapture,
             EnableBracketedPaste,
-            EnableFocusChange,
-            PushKeyboardEnhancementFlags(
-                KeyboardEnhancementFlags::REPORT_EVENT_TYPES
-                    | KeyboardEnhancementFlags::DISAMBIGUATE_ESCAPE_CODES
-                    | KeyboardEnhancementFlags::REPORT_ALL_KEYS_AS_ESCAPE_CODES
-            ),
-            Hide,
-            Clear(ClearType::All)
+            EnableFocusChange
         )?;
+        // crossterm sends this one through the legacy Windows console API on
+        // Windows, which refuses it; the Windows console reports key releases
+        // by itself.
+        #[cfg(not(windows))]
+        execute!(
+            self.stdout,
+            crossterm::event::PushKeyboardEnhancementFlags(
+                crossterm::event::KeyboardEnhancementFlags::REPORT_EVENT_TYPES
+                    | crossterm::event::KeyboardEnhancementFlags::DISAMBIGUATE_ESCAPE_CODES
+                    | crossterm::event::KeyboardEnhancementFlags::REPORT_ALL_KEYS_AS_ESCAPE_CODES
+            )
+        )?;
+        execute!(self.stdout, Hide, Clear(ClearType::All))?;
         Ok(())
     }
 
     pub fn restore(&mut self) -> std::io::Result<()> {
+        #[cfg(not(windows))]
+        let _ = execute!(self.stdout, crossterm::event::PopKeyboardEnhancementFlags);
         let screen = execute!(
             self.stdout,
             EndSynchronizedUpdate,
-            PopKeyboardEnhancementFlags,
             DisableMouseCapture,
             DisableBracketedPaste,
             DisableFocusChange,

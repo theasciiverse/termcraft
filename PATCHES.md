@@ -16,7 +16,14 @@ every archive.
 
 ## Code
 
-None. The game is built as upstream ships it.
+- **Starts on Windows** (`src/renderer/terminal.rs`). The game asked the
+  terminal for the keyboard enhancement flags (key releases) with
+  crossterm's `PushKeyboardEnhancementFlags`, which crossterm always sends
+  through the legacy Windows console API on Windows, and that refuses it
+  ("not implemented for the legacy Windows API"), so the game stopped
+  before drawing anything. On Windows the flags are no longer pushed (nor
+  popped at exit); the Windows console reports key releases by itself.
+  Everywhere else nothing changes.
 
 ## Packaging
 
