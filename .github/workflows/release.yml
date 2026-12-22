@@ -6,8 +6,8 @@
 # WinGet) are removed in this fork (PATCHES.md).
 #
 # Linux builds run in Alpine and are fully static, so they carry the -musl
-# triple av looks for first. Windows links the C runtime statically, as
-# upstream's own builds do.
+# triple av looks for first. Windows (x64 and ARM64, each on its own runner)
+# links the C runtime statically, as upstream's own builds do.
 
 name: release
 
@@ -79,9 +79,15 @@ jobs:
           path: dist/*
 
   windows:
-    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: x86_64-pc-windows-msvc, runner: windows-latest }
+          - { target: aarch64-pc-windows-msvc, runner: windows-11-arm }
+    runs-on: ${{ matrix.runner }}
     env:
-      TARGET: x86_64-pc-windows-msvc
+      TARGET: ${{ matrix.target }}
       RUSTFLAGS: -C target-feature=+crt-static
     steps:
       - uses: actions/checkout@v4
@@ -91,6 +97,14 @@ jobs:
       - name: Build and package
         shell: bash
         run: |
+          # the Windows ARM64 image may come without Rust
+          if ! command -v rustup >/dev/null; then
+            curl -fsSL -o "$RUNNER_TEMP/rustup-init.exe" "https://static.rust-lang.org/rustup/dist/$TARGET/rustup-init.exe"
+            "$RUNNER_TEMP/rustup-init.exe" -y --default-toolchain none --profile minimal
+            export PATH="$USERPROFILE/.cargo/bin:$PATH"
+          fi
+          rustup toolchain install 1.93.1 --profile minimal && rustup default 1.93.1
+          rustup target add "$TARGET"
           cargo build --release --locked --target "$TARGET"
           EXE=.exe asciiverse/package.sh "$TARGET" "target/$TARGET/release"
 

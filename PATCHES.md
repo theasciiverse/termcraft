@@ -33,7 +33,8 @@ every archive.
   from this fork.
 - `.github/workflows/release.yml`: av archives `termcraft-<target>` for
   Linux (static, built in Alpine, x86-64 and ARM64), macOS (x86-64 and
-  ARM64) and Windows (x86-64, C runtime linked statically as upstream
+  ARM64) and Windows (x86-64 and, since v0.2.0-av.3, ARM64 on a windows-11-arm
+  runner, Rust 1.93.1; C runtime linked statically as upstream
   does), each with `termcraft`, `LICENSE`, `README.md`,
   `RELEASE_NOTES.md`, this file and the player guides upstream's own
   archives carry (`docs/`, `hosting/`), plus SHA256SUMS. Runs on our tags
